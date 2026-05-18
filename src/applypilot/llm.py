@@ -128,6 +128,7 @@ class LLMClient:
             "generationConfig": {
                 "temperature": temperature,
                 "maxOutputTokens": max_tokens,
+                "responseMimeType": "application/json",  # Enforce JSON output
             },
         }
         if system_parts:
@@ -162,6 +163,7 @@ class LLMClient:
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
+            "response_format": {"type": "json_object"},  # Enforce JSON output
         }
 
         resp = self._client.post(

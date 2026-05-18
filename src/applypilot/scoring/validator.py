@@ -129,7 +129,8 @@ def validate_json_fields(data: dict, profile: dict, mode: str = "normal") -> dic
         for fake in FABRICATION_WATCHLIST:
             if len(fake) <= 2:
                 continue
-            if fake in skills_text:
+            # Use word boundary regex to avoid false positives (e.g., "rust" in "TrustSec")
+            if re.search(r"\b" + re.escape(fake) + r"\b", skills_text):
                 errors.append(f"Fabricated skill: '{fake}'")
 
     # Experience: preserved companies must be present (always enforced)
@@ -250,7 +251,8 @@ def validate_tailored_resume(text: str, profile: dict, original_text: str = "") 
         for fake in FABRICATION_WATCHLIST:
             if len(fake) <= 2:
                 continue
-            if fake in skills_block:
+            # Use word boundary to avoid false positives (e.g., "rust" in "TrustSec")
+            if re.search(r"\b" + re.escape(fake) + r"\b", skills_block):
                 errors.append(f"FABRICATED SKILL in Technical Skills: '{fake}'")
 
     # 8. Scan full document for fabrication watchlist items not in original
